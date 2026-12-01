@@ -21,16 +21,32 @@ public class SavedSprite {
         return this.apiId;
     }
 
-    public boolean getOwned() {
+    public void setApiId(String apiId) {
+        this.apiId = apiId;
+    }
+
+    public boolean isOwned() {
         return this.owned;
     }
 
-    public boolean getMastered() {
+    public void setOwned(boolean owned) {
+        this.owned = owned;
+    }
+
+    public boolean isMastered() {
         return this.mastered;
+    }
+
+    public void setMastered(boolean mastered) {
+        this.mastered = mastered;
     }
 
     public LocalDate getDateObtained() {
         return this.dateObtained;
+    }
+
+    public void setDateObtained(LocalDate dateObtained) {
+        this.dateObtained = dateObtained;
     }
 
 }

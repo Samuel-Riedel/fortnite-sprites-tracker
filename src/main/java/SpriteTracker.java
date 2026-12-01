@@ -107,4 +107,29 @@ public class SpriteTracker {
       }
     }
   }
+
+  public ArrayList<SavedSprite> createSavedSprites() {// thisis the name of the method
+    ArrayList<SavedSprite> playerSprites = new ArrayList<SavedSprite>(); // this contains a variable which will store an
+                                                                         // object ? or a list ? i dont know
+
+    for (int i = 0; i < spriteList.size(); i++) { // here i initializd the for loop
+      if (spriteList.get(i).mastered == true || spriteList.get(i).owned == true) {// this is the condition of the for
+                                                                                  // loop
+        Sprite currentSprite = spriteList.get(i);
+        SavedSprite ownedOrMasteredSprite = new SavedSprite(
+            currentSprite.apiId,
+            currentSprite.owned,
+            currentSprite.mastered,
+            null);
+        System.out.println(spriteList.get(i)); // here i print each one of the objects im iterating from the list called
+                                               // spriteList which contains all the sprites from the fortniteApi
+        playerSprites.add(ownedOrMasteredSprite);// here i store each one of the sprites that are true for mi condition
+                                                 // i created on the if loop
+      }
+
+    }
+    return playerSprites;// here i return the object i think it need to be a list and not a an object
+
+  }
+
 }

@@ -36,6 +36,13 @@ public class Main {
 
         JsonStorage jsonStorage = new JsonStorage();
         jsonStorage.saveSprites(savedSprite);
+
+        ArrayList<SavedSprite> deserializedJson = jsonStorage.loadSprites();
+        System.out.println(deserializedJson.size());
+        System.out.println(deserializedJson.get(0).getApiId());
+        System.out.println(deserializedJson.get(0).isMastered());
+        System.out.println(deserializedJson.get(0).isOwned());
+
     }
 }
 
