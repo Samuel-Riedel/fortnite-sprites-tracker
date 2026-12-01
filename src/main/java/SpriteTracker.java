@@ -115,6 +115,7 @@ public class SpriteTracker {
     for (int i = 0; i < spriteList.size(); i++) { // here i initializd the for loop
       if (spriteList.get(i).mastered == true || spriteList.get(i).owned == true) {// this is the condition of the for
                                                                                   // loop
+                                                                                  // loop
         Sprite currentSprite = spriteList.get(i);
         SavedSprite ownedOrMasteredSprite = new SavedSprite(
             currentSprite.apiId,

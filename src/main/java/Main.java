@@ -6,8 +6,9 @@ public class Main {
 
         SpriteTracker tracker = new SpriteTracker();
         SpriteApiClient apiTracker = new SpriteApiClient();
+        JsonStorage jsonStorage = new JsonStorage();
 
-        // Fetch sprites from the API
+        // Fetch sprites from the Fortnite API
         ArrayList<Sprite> returnedSprite = apiTracker.fetchSprites();
 
         // Add sprites to the tracker
@@ -29,24 +30,16 @@ public class Main {
         // Display mastered sprites
         tracker.showMasteredSprites();
 
-        // SavedSprites methods & variables
-        ArrayList<SavedSprite> savedSprite = new ArrayList<SavedSprite>();
-        SavedSprite mySprite = new SavedSprite("sprite-1234", false, false, null);
-        savedSprite.add(mySprite);
+        // Convert the tracker collection into SavedSprite objects
+        ArrayList<SavedSprite> savedSprites = tracker.createSavedSprites();
 
-        JsonStorage jsonStorage = new JsonStorage();
-        jsonStorage.saveSprites(savedSprite);
+        // Save the player's collection to JSON
+        jsonStorage.saveSprites(savedSprites);
 
+        // Load the collection from JSON
         ArrayList<SavedSprite> deserializedJson = jsonStorage.loadSprites();
-        System.out.println(deserializedJson.size());
-        System.out.println(deserializedJson.get(0).getApiId());
-        System.out.println(deserializedJson.get(0).isMastered());
-        System.out.println(deserializedJson.get(0).isOwned());
 
+        // Display loaded collection information
+        System.out.println("Saved sprites: " + deserializedJson.size());
     }
 }
-
-// Remember our architecture:
-// - Sprite contains information retrieved from the Fortnite API.
-// - SavedSprite contains the player's personal collection information.
-// - JsonStorage saves that personal collection to a JSON file.

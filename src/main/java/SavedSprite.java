@@ -1,4 +1,5 @@
 import java.time.LocalDate;
+import java.util.ArrayList;
 
 public class SavedSprite {
     private String apiId;
@@ -48,5 +49,4 @@ public class SavedSprite {
     public void setDateObtained(LocalDate dateObtained) {
         this.dateObtained = dateObtained;
     }
-
 }
